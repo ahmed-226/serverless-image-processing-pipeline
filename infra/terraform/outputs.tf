@@ -123,3 +123,18 @@ output "api_lambda_name" {
 output "api_endpoint" {
   value = aws_apigatewayv2_api.http.api_endpoint
 }
+
+output "cloudfront_distribution_id" {
+  value       = try(aws_cloudfront_distribution.images[0].id, null)
+  description = "Null while enable_cloudfront=false (blocked/needs verification)."
+}
+
+output "cloudfront_domain_name" {
+  value       = try(aws_cloudfront_distribution.images[0].domain_name, null)
+  description = "Null while enable_cloudfront=false."
+}
+
+output "cloudfront_arn" {
+  value       = try(aws_cloudfront_distribution.images[0].arn, null)
+  description = "Null while enable_cloudfront=false."
+}

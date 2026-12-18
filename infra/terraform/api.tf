@@ -33,6 +33,7 @@ resource "aws_lambda_function" "api" {
       DEST_BUCKET         = aws_s3_bucket.destination.bucket
       UPLOADS_PREFIX      = var.uploads_prefix
       PRESIGN_TTL_SECONDS = "3600"
+      CLOUDFRONT_DOMAIN   = var.enable_cloudfront ? aws_cloudfront_distribution.images[0].domain_name : ""
     }
   }
 
