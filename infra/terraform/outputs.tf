@@ -103,3 +103,15 @@ output "step_functions_role_arn" {
 output "pillow_layer_arn" {
   value = aws_lambda_layer_version.pillow.arn
 }
+
+output "dispatcher_lambda_name" {
+  value = aws_lambda_function.dispatcher.function_name
+}
+
+output "processor_lambda_name" {
+  value = aws_lambda_function.processor.function_name
+}
+
+output "state_machine_arn" {
+  value = aws_sfn_state_machine.pipeline.arn
+}
