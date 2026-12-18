@@ -112,6 +112,11 @@ resource "aws_sfn_state_machine" "pipeline" {
   role_arn = aws_iam_role.step_functions.arn
   type     = "STANDARD"
 
+  logging_configuration {
+    level                  = "ERROR"
+    include_execution_data = true
+    log_destination        = "${aws_cloudwatch_log_group.sfn.arn}:*"
+  }
 
   definition = jsonencode({
     Comment = "imgpipe validate -> resize -> watermark -> store -> notify"
@@ -288,4 +293,6 @@ resource "aws_sfn_state_machine" "pipeline" {
 
   tags = merge(local.common_tags, { Name = "${local.name_prefix}-workflow" })
 
+  # Serialize: logging policy must exist before SFN validates the log destination.
+  depends_on = [aws_iam_role_policy.sfn_logging]
 }
