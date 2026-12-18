@@ -9,8 +9,8 @@ resource "aws_cloudwatch_log_group" "sfn" {
 data "aws_iam_policy_document" "sfn_logging" {
   # Step Functions validates the role against "*" for log-delivery actions
   # (documented AWS example policy). Scoping these to the log-group ARN fails
-  # UpdateStateMachine with "not authorized to access the Log Destination"
-  # (verified live). Role is dedicated to this state machine.
+  # UpdateStateMachine with "not authorized to access the Log Destination".
+  # Role is dedicated to this state machine.
   statement {
     sid    = "StepFunctionsLogging"
     effect = "Allow"

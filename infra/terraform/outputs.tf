@@ -126,7 +126,7 @@ output "api_endpoint" {
 
 output "cloudfront_distribution_id" {
   value       = try(aws_cloudfront_distribution.images[0].id, null)
-  description = "Null while enable_cloudfront=false (blocked/needs verification)."
+  description = "Null while enable_cloudfront=false."
 }
 
 output "cloudfront_domain_name" {

@@ -1,9 +1,7 @@
-# CloudFront delivery in front of destination bucket (optional, toggle-gated)
+# CloudFront delivery in front of the destination bucket (optional, toggle-gated)
 #
-# BLOCKED on this account until AWS Support completes account verification:
-#   AccessDenied: Your account must be verified before you can add new CloudFront resources.
-# Keep enable_cloudfront=false (default) until `terraform apply -var='enable_cloudfront=true'`
-# succeeds. Default delivery remains presigned S3 GET URLs.
+# Disabled by default: processed images are delivered with pre-signed S3 URLs.
+# Set enable_cloudfront=true to serve them through CloudFront instead.
 
 resource "aws_cloudfront_origin_access_control" "images" {
   count = var.enable_cloudfront ? 1 : 0

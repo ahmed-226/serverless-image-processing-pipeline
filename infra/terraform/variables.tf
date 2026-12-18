@@ -83,7 +83,7 @@ variable "processor_timeout_seconds" {
 }
 
 variable "enable_cloudfront" {
-  description = "Create CloudFront distribution in front of destination bucket. Requires AWS account verification (distribution creation returned AccessDenied on the author account)."
+  description = "Create a CloudFront distribution in front of the destination bucket. Disabled by default; enable to serve processed images through CloudFront instead of pre-signed URLs."
   type        = bool
   default     = false
 }

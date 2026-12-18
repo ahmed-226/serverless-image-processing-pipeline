@@ -16,7 +16,7 @@ DEST_BUCKET = os.environ["DEST_BUCKET"]
 UPLOADS_PREFIX = os.environ.get("UPLOADS_PREFIX", "uploads/")
 PRESIGN_TTL_SECONDS = int(os.environ.get("PRESIGN_TTL_SECONDS", "3600"))
 # When a CloudFront distribution fronts the destination bucket, variants
-# are delivered via CloudFront URLs. Empty (default/blocked account) = presigned S3.
+# are delivered via CloudFront URLs. Empty (default) = presigned S3.
 CLOUDFRONT_DOMAIN = os.environ.get("CLOUDFRONT_DOMAIN", "").strip()
 
 table = dynamodb.Table(TABLE_NAME)

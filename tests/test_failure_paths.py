@@ -1,7 +1,7 @@
 """Failure-path and hardening tests. Run in WSL (needs AWS creds + NAT enabled).
 
 Usage:
-  cd /mnt/d/DevOps/Projects/project2
+  cd <repo-root>
   EP=$(cd infra/terraform && terraform output -raw api_endpoint)
   python3 tests/test_failure_paths.py "$EP"
 """
