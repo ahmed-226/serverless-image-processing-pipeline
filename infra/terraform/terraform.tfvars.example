@@ -1,0 +1,9 @@
+﻿# Non-secret example values. Copy to terraform.tfvars locally if needed.
+aws_region               = "eu-north-1"
+project_name             = "imgpipe"
+environment              = "dev"
+owner                    = "devops-learner"
+enable_nat_gateway       = true
+enable_sqs_vpce          = false
+monthly_budget_limit_usd = "5"
+# alert_email            = "you@example.com"

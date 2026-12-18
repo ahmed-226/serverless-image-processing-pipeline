@@ -1,0 +1,29 @@
+﻿# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+# NOTE: .terraform.lock.hcl is committed for reproducible provider versions
+
+# Local development material (not published)
+dev/
+evidence/
+
+# Build artifacts
+build/
+dist/
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local env / OS / editor
+infra/.env.dev
+.DS_Store
+.vscode/
+.idea/
