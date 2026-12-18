@@ -10,6 +10,44 @@ output "name_prefix" {
   value = local.name_prefix
 }
 
+output "vpc_id" {
+  value = aws_vpc.main.id
+}
+
+output "public_subnet_ids" {
+  value = aws_subnet.public[*].id
+}
+
+output "private_subnet_ids" {
+  value = aws_subnet.private[*].id
+}
+
+output "lambda_security_group_id" {
+  value = aws_security_group.lambda.id
+}
+
+output "private_route_table_id" {
+  value = aws_route_table.private.id
+}
+
+output "s3_gateway_endpoint_id" {
+  value = aws_vpc_endpoint.s3.id
+}
+
+output "dynamodb_gateway_endpoint_id" {
+  value = aws_vpc_endpoint.dynamodb.id
+}
+
+output "nat_gateway_id" {
+  value       = try(aws_nat_gateway.main[0].id, null)
+  description = "Null when enable_nat_gateway=false (cost-saving default)."
+}
+
+output "sqs_interface_endpoint_id" {
+  value       = try(aws_vpc_endpoint.sqs[0].id, null)
+  description = "Null when enable_sqs_vpce=false."
+}
+
 output "alerts_topic_arn" {
   value = aws_sns_topic.alerts.arn
 }
