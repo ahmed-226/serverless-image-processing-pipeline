@@ -83,3 +83,23 @@ output "notifications_topic_arn" {
 output "alerts_topic_arn" {
   value = aws_sns_topic.alerts.arn
 }
+
+output "lambda_api_role_arn" {
+  value = aws_iam_role.lambda_api.arn
+}
+
+output "lambda_dispatcher_role_arn" {
+  value = aws_iam_role.lambda_dispatcher.arn
+}
+
+output "lambda_processor_role_arn" {
+  value = aws_iam_role.lambda_processor.arn
+}
+
+output "step_functions_role_arn" {
+  value = aws_iam_role.step_functions.arn
+}
+
+output "pillow_layer_arn" {
+  value = aws_lambda_layer_version.pillow.arn
+}
