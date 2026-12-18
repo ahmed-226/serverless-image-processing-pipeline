@@ -48,6 +48,38 @@ output "sqs_interface_endpoint_id" {
   description = "Null when enable_sqs_vpce=false."
 }
 
+output "source_bucket_name" {
+  value = aws_s3_bucket.source.bucket
+}
+
+output "destination_bucket_name" {
+  value = aws_s3_bucket.destination.bucket
+}
+
+output "sqs_queue_url" {
+  value = aws_sqs_queue.queue.id
+}
+
+output "sqs_queue_arn" {
+  value = aws_sqs_queue.queue.arn
+}
+
+output "sqs_dlq_url" {
+  value = aws_sqs_queue.dlq.id
+}
+
+output "sqs_dlq_arn" {
+  value = aws_sqs_queue.dlq.arn
+}
+
+output "dynamodb_table_name" {
+  value = aws_dynamodb_table.images.name
+}
+
+output "notifications_topic_arn" {
+  value = aws_sns_topic.notifications.arn
+}
+
 output "alerts_topic_arn" {
   value = aws_sns_topic.alerts.arn
 }
